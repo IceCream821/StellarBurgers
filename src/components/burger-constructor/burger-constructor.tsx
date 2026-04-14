@@ -35,12 +35,14 @@ export const BurgerConstructor: FC = () => {
       return;
     }
     const ingredientIds = [bun._id, ...ingredients.map((i) => i._id), bun._id];
-    dispatch(createOrder(ingredientIds));
+    dispatch(createOrder(ingredientIds))
+      .unwrap()
+      .then(() => dispatch(clearConstructor()))
+      .catch(() => null);
   };
 
   const closeOrderModal = () => {
     dispatch(clearOrderModal());
-    dispatch(clearConstructor());
   };
 
   const price = useMemo(
